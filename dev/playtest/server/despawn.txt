@@ -1,0 +1,19 @@
+# A mob that picks an item up is marked and stays able to despawn; the spawner hook applies.
+
+cmd forceload add 0 0
+cmd difficulty easy
+cmd time set midnight
+cmd setblock 0 -60 4 minecraft:stone
+cmd setblock 0 -60 4 minecraft:spawner
+cmd summon minecraft:zombie 0 -60 0 {CanPickUpLoot:1b,NoAI:1b,Tags:["dt_test"]}
+[>=1.21] cmd summon minecraft:item 0 -60 0 {Item:{id:"minecraft:iron_sword",count:1},PickupDelay:0}
+[<1.21] cmd summon minecraft:item 0 -60 0 {Item:{id:"minecraft:iron_sword",Count:1b},PickupDelay:0}
+wait 6
+check picked_tag execute if entity @e[type=minecraft:zombie,tag=dt_test,tag=despawnTweaker.pickedItems]
+check not_persistent execute if entity @e[type=minecraft:zombie,tag=dt_test,nbt={PersistenceRequired:0b}]
+[>=1.21] expect item_marked /DespawnTweakerPicked/ data get entity @e[type=minecraft:zombie,tag=dt_test,limit=1]
+[<1.21] expect item_marked /DespawnTweakerPicked/ data get entity @e[type=minecraft:zombie,tag=dt_test,limit=1] HandItems
+cmd kill @e[type=minecraft:zombie,tag=dt_test]
+wait 1
+check dropped_clean execute if entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:iron_sword"}}]
+expect no_mark /^(?!.*DespawnTweakerPicked)/ data get entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:iron_sword"}},limit=1] Item

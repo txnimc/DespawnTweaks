@@ -1,0 +1,18 @@
+{
+  "tiers": {
+    "quick": [
+      {"targets": ["26.3-fabric"], "mode": "server", "script": "server/smoke.txt"}
+    ],
+    "servers": [
+      {"targets": "all", "mode": "server", "script": "server/smoke.txt"}
+    ],
+    "despawn": [
+      {"targets": "all", "mode": "server", "script": "server/despawn.txt"}
+    ],
+    "full": [
+      {"targets": "all", "mode": "server", "script": "server/smoke.txt"},
+      {"targets": "all", "mode": "server", "script": "server/despawn.txt"},
+      {"targets": "all", "mode": "client", "script": "client/smoke.txt"}
+    ]
+  }
+}

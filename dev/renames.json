@@ -1,0 +1,3 @@
+[
+  {"from": "entityTags()", "to": "getTags()", "when": "<26.1"}
+]
