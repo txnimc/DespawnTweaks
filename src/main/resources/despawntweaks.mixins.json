@@ -3,15 +3,9 @@
   "minVersion": "0.8",
   "package": "toni.despawntweaks.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": [
-    "BaseSpawnerMixin",
-    "MobMixin"
-  ],
-  "client": [
-    "client.MinecraftMixin"
-  ],
-  "server": [
-  ],
+  "mixins": [],
+  "client": [],
+  "server": [],
   "injectors": {
     "defaultRequire": 1
   }

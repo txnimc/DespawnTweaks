@@ -2,7 +2,6 @@ package toni.despawntweaks;
 
 import toni.despawntweaks.foundation.config.AllConfigs;
 import toni.despawntweaks.platform.Platform;
-import toni.despawntweaks.playtest.PlaytestBoot;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -21,7 +20,6 @@ public final class DespawnTweaks {
     public static void init(Platform platform) {
         Platform.set(platform);
         AllConfigs.register();
-        PlaytestBoot.init();
         LOG.info("{} loaded on {}", NAME, platform.loader());
     }
 }
