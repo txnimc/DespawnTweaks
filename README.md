@@ -27,7 +27,7 @@ Fork of DespawnTweaker, fixing cases where mobs won't be removed.
 
 | | |
 |---|---|
-| Minecraft | 26.3, 26.1.2, 1.21.1 (Fabric, NeoForge), 1.20.1 (Fabric, Forge) |
+| Minecraft | 26.4, 26.1.2, 1.21.1 (Fabric, NeoForge), 1.20.1 (Fabric, Forge) |
 | Required | [TxniLib](https://modrinth.com/mod/txnilib) 2.0, Fabric API on Fabric |
 
 Only the server needs it (in single player: your game).
